@@ -182,6 +182,12 @@ body:not(.revealed) .scroll-cue { visibility: hidden; }
 .revealed .n2 { animation: ink 1.8s var(--ease-io) 1s both; }
 .revealed .kicker, .revealed .names .amp { animation: rise 1.2s var(--ease-out) both; }
 .revealed .names .amp { animation-delay: .8s; }
+/* quote under the names: fades in once both names are written */
+.hero-quote {
+  max-width: 26ch; margin: 2px auto 0; padding: 12px 26px; font: italic 400 1.12rem/1.45 var(--serif); color: var(--plum-700); text-wrap: balance;
+  background: radial-gradient(closest-side, oklch(0.99 0.004 310 / .92), oklch(0.99 0.004 310 / .75) 65%, transparent);   /* stays readable where the flower columns rise behind it */
+}
+.revealed .hero-quote { animation: rise 1.4s var(--ease-out) 2.5s both; }
 @keyframes ink { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
 
