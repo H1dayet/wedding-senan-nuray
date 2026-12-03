@@ -126,6 +126,8 @@ const DOVE = `<svg viewBox="0 0 190 100"><g class="wing far"><path transform="tr
 <path class="tail" d="M62 64 18 50q-7 6 2 10-10 6 0 10-6 8 4 8l38-2Z"/>
 <path class="body" d="M44 64c16-6 36-10 56-10 16 0 28-4 38-10 6-6 16-8 24-4 6 3 8 8 6 12l12 3-13 2c-3 5-9 9-15 13-10 10-28 16-48 16-18 0-34-6-46-12Z"/>
 <circle cx="158" cy="46" r="2" fill="#5f5873"/><g class="wing near"><path transform="translate(126 58) scale(1.25) translate(-126 -58)" d="${WING}"/></g></svg>`;
+// white heart, drawn in code like the doves
+const HEART = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22"><path d="M12 21C5 15.5 1 12 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 5-4 8.5-11 14Z" fill="#fff" stroke="#cfc9dc" stroke-width=".8"/></svg>');
 function releaseDoves() {
   if (rm) return;
   const box = $('#doves');
@@ -154,6 +156,26 @@ function releaseDoves() {
       { transform: `translate(${ex}px, ${ey}px) scale(1.5) rotate(${tilt * 1.3}deg)`, opacity: 1 },
     ], { duration: 2800 + Math.random() * 900, delay: 120 + i * 110, easing: 'cubic-bezier(.45,0,.6,1)', fill: 'both' })
       .onfinish = () => d.remove();
+  }
+  // a burst of small white hearts rising with the doves
+  for (let i = 0; i < 16; i++) {
+    const h = document.createElement('img');
+    h.className = 'heart-pop';
+    h.src = HEART;
+    h.alt = '';
+    const size = 14 + Math.random() * 18;
+    h.style.width = `${size}px`;
+    h.style.marginLeft = `${-size / 2}px`;
+    box.append(h);
+    const ex = (Math.random() - 0.5) * W * 0.9;
+    const ey = -(0.35 + Math.random() * 0.5) * H;
+    const r = (Math.random() - 0.5) * 50;
+    h.animate([
+      { transform: 'translate(0, 0) scale(.3)', opacity: 0 },
+      { opacity: 1, offset: 0.15 },
+      { transform: `translate(${ex}px, ${ey}px) scale(1) rotate(${r}deg)`, opacity: 0 },
+    ], { duration: 2600 + Math.random() * 1200, delay: 200 + Math.random() * 900, easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'both' })
+      .onfinish = () => h.remove();
   }
 }
 
@@ -188,9 +210,10 @@ audio.addEventListener('pause', () => { musicBtn.classList.remove('playing'); mu
 // ---- Petals ----
 // ponytail: 14 CSS-animated imgs; canvas only if you want hundreds
 const petals = $('.petals');
-for (let i = 0; i < 14; i++) {
+for (let i = 0; i < 18; i++) {
   const p = document.createElement('img');
-  p.src = `assets/petal-${1 + (i % 6)}.webp`;
+  p.src = i % 3 === 2 ? HEART : `assets/petal-${1 + Math.floor(Math.random() * 6)}.webp`;   // every third one is a white heart
+  if (i % 3 === 2) p.className = 'heart';
   p.alt = '';
   const size = 14 + Math.random() * 14;
   Object.assign(p.style, {
