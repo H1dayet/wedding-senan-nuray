@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1640">
+<title>Sənan &amp; Nuray · Toy dəvətnaməsi · Свадебное приглашение</title>
+<meta name="description" content="22.12.2026, 18:00 · Elux Events Hall, Bakı. Sizi toyumuza dəvət edirik · Приглашаем вас на нашу свадьбу.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sənan &amp; Nuray · Toy dəvətnaməsi · Свадебное приглашение">
+<meta property="og:description" content="22.12.2026, 18:00 · Elux Events Hall, Bakı. Sizi toyumuza dəvət edirik · Приглашаем вас на нашу свадьбу.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- both fonts carry Cyrillic and the Azerbaijani letters (ə, ı, ş, ğ) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/curtain.webp">
+<link rel="preload" as="image" href="assets/corner-top.webp">
+<link rel="preload" as="image" href="assets/corner-bottom.webp">
+<link rel="preload" as="image" href="assets/scene.webp">
+<link rel="stylesheet" href="style.css?v=1"><!-- bump ?v= on every change so phones skip their cached copy -->
+
+<script>
+// ===== EDIT ONLY THIS BLOCK =====
+// Guests pick Azərbaycanca or Русский first; every text below exists in both languages.
+const CONFIG = {
+  names: { az: ['Sənan', 'Nuray'], ru: ['Санан', 'Нурай'] },   // groom, bride
+  date: '2026-12-22T18:00:00+04:00',   // ISO, with Baku's offset
+  timeZone: 'Asia/Baku',
+  mapQuery: 'Elux Events Hall, Baku',  // what you'd type into Google Maps (not shown to guests)
+  music: 'assets/music.mp3',           // already cut to start at 1:40 of the song; '' for no music
+  text: {
+    az: {
+      pageTitle: 'Sənan & Nuray · Toy dəvətnaməsi',
+      coverDear: 'Əziz',
+      guest: 'Qonaq',                  // replaced by ?to=Name in the link
+      coverInvite: 'sizi xoşbəxt günümüzə dəvət edirik',
+      coverOpen: 'Dəvətnaməni aç',
+      heroKicker: 'Toy gecəsi',
+      scroll: 'Aşağı sürüşdürün',
+      dateTitle: 'Tarixi qeyd edin',
+      venueTitle: 'Nə vaxt və harada',
+      events: [{ title: 'Toy mərasimi', time: '18:00', place: 'Elux Events Hall', address: 'Bakı, Azərbaycan' }],
+      mapTitle: 'Məkanın xəritəsi',
+      directions: 'Marşrutu göstər',
+      programTitle: 'Gecənin proqramı',
+      hostLabel: 'Gecənin aparıcısı',
+      host: 'Abbas Bağırov',
+      program: [                       // title and/or who; either can be left out
+        { time: '18:00', title: 'Qonaqların qarşılanması' },
+        { time: '19:15', title: 'Nikah mərasimi', who: '«Azərbaycan mirvarisi» rəqs ansamblı' },
+        { time: '19:30', title: 'Təntənəli açılış', who: 'Abbas Bağırov' },
+        { time: '19:35', title: 'Valideynlərin təbriki' },
+        { time: '19:40', who: 'Abbas Bağırov və ansamblı' },
+        { time: '20:30', who: 'Eyyub Yaqubov' },
+        { time: '21:05', who: 'Ədalət Şükürov' },
+        { time: '21:35', title: 'Yallı və ləzginka', who: 'Abbas Bağırov' },
+        { time: '22:00', title: 'Aşın təqdimatı', who: '«Azərbaycan mirvarisi» rəqs ansamblı' },
+        { time: '22:15', who: 'Röya' },
+        { time: '22:35', who: 'Abbas Bağırov' },
+        { time: '22:55', title: 'Tortun təqdimatı' },
+        { time: '23:05', title: 'Gəlin buketi · Vağzalı' },
+      ],
+      thanks: 'Təşəkkürlər',
+      closing: 'Bu gecə yanımızda olmağınız bizim üçün ən qiymətli hədiyyədir. Sevincimizi sizinlə bölüşəcəyimiz anı səbirsizliklə gözləyirik.',
+      regards: 'Sevgi ilə,',
+      married: 'Biz artıq ailəyik! Sevincimizi bizimlə bölüşdüyünüz üçün təşəkkür edirik.',
+      musicOff: 'Musiqini dayandır',
+      musicOn: 'Musiqini aç',
+    },
+    ru: {
+      pageTitle: 'Санан & Нурай · Свадебное приглашение',
+      coverDear: 'Дорогой',
+      guest: 'Гость',
+      coverInvite: 'приглашаем вас на нашу свадьбу',
+      coverOpen: 'Открыть приглашение',
+      heroKicker: 'Свадебный вечер',
+      scroll: 'Пролистайте вниз',
+      dateTitle: 'Сохраните дату',
+      venueTitle: 'Когда и где',
+      events: [{ title: 'Свадебное торжество', time: '18:00', place: 'Elux Events Hall', address: 'Баку, Азербайджан' }],
+      mapTitle: 'Карта места',
+      directions: 'Проложить маршрут',
+      programTitle: 'Программа вечера',
+      hostLabel: 'Ведущий вечера',
+      host: 'Аббас Багиров',
+      program: [
+        { time: '18:00', title: 'Сбор гостей' },
+        { time: '19:15', title: 'Церемония никаха', who: 'Ансамбль танца «Azərbaycan mirvarisi»' },
+        { time: '19:30', title: 'Торжественное открытие', who: 'Аббас Багиров' },
+        { time: '19:35', title: 'Слово родителям' },
+        { time: '19:40', who: 'Аббас Багиров и ансамбль' },
+        { time: '20:30', who: 'Эйюб Ягубов' },
+        { time: '21:05', who: 'Адалят Шукюров' },
+        { time: '21:35', title: 'Яллы и лезгинка', who: 'Аббас Багиров' },
+        { time: '22:00', title: 'Подача плова', who: 'Ансамбль танца «Azərbaycan mirvarisi»' },
+        { time: '22:15', who: 'Рёя' },
+        { time: '22:35', who: 'Аббас Багиров' },
+        { time: '22:55', title: 'Свадебный торт' },
+        { time: '23:05', title: 'Букет невесты · Вагзалы' },
+      ],
+      thanks: 'Спасибо',
+      closing: 'Ваше присутствие в этот вечер — самый дорогой подарок для нас. С нетерпением ждём момента, когда разделим нашу радость с вами.',
+      regards: 'С любовью,',
+      married: 'Теперь мы семья! Спасибо, что разделили с нами эту радость.',
+      musicOff: 'Выключить музыку',
+      musicOn: 'Включить музыку',
+    },
+  },
+};
+</script>
+</head>
+<body class="locked">
+
+<!-- ===== Step 1: language choice ===== -->
+<div class="lang-screen" id="langScreen">
+  <p class="ls-names" aria-hidden="true">S <i>&amp;</i> N</p>
+  <p class="ls-title"><span lang="az">Dili seçin</span><span lang="ru">Выберите язык</span></p>
+  <div class="langs">
+    <button class="btn light" data-lang="az" lang="az">Azərbaycanca</button>
+    <button class="btn light" data-lang="ru" lang="ru">Русский</button>
+  </div>
+</div>
+
+<!-- The scene: fixed behind the whole page -->
+<div class="scene" aria-hidden="true">
+  <img class="scene-bg" src="assets/scene.webp" alt="">
+</div>
+
+<!-- Floral arch the camera flies through as the curtains open -->
+<img class="floral-gate" id="floralGate" src="assets/floral-gate.webp" alt="" aria-hidden="true">
+
+<!-- ===== Step 2, cover: curtains ===== -->
+<div class="gate" id="gate">
+  <img class="curtain curtain-l" src="assets/curtain.webp" alt="">
+  <img class="curtain curtain-r" src="assets/curtain.webp" alt="">
+  <img class="corner corner-top" src="assets/corner-top.webp" alt="">
+  <img class="corner corner-bottom" src="assets/corner-bottom.webp" alt="">
+
+  <div class="cover">
+    <p class="cover-names"><span data-t="groom"></span><span class="amp">&amp;</span><span data-t="bride"></span></p>
+    <p class="cover-date" data-t="dateDots"></p>
+    <p class="cover-to"><span id="dear" data-t="coverDear"></span> <strong id="guest" data-t="guest"></strong><span data-t="coverInvite"></span></p>
+    <button class="btn light" id="open" data-t="coverOpen"></button>
+  </div>
+</div>
+
+<!-- White doves released as the curtains part (filled by script.js) -->
+<div class="doves" id="doves" aria-hidden="true"></div>
+
+<div class="petals" aria-hidden="true"></div>
+
+<main>
+  <!-- Hero: the scene itself, names in the sky -->
+  <section class="hero">
+    <img class="hero-swag" src="assets/swag-florals.webp" alt="">
+    <div class="hero-text">
+      <p class="kicker" data-t="heroKicker"></p>
+      <h1 class="names">
+        <span class="n1" data-t="groom"></span>
+        <span class="amp">&amp;</span>
+        <span class="n2" data-t="bride"></span>
+      </h1>
+    </div>
+    <img class="hero-fg" src="assets/foreground-flowers.webp" alt="">
+    <a class="scroll-cue" href="#date"><span data-t="scroll"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+  </section>
+
+  <div class="paper">
+    <!-- Date -->
+    <section class="date" id="date">
+      <h2 class="title" data-t="dateTitle"></h2>
+      <div class="cal">
+        <p class="cal-head" data-t="monthYear"></p>
+        <div class="cal-grid" id="cal"></div>
+      </div>
+      <div class="timer" id="timer" aria-live="off">
+        <div><b id="d">0</b><span></span></div>
+        <div><b id="h">00</b><span></span></div>
+        <div><b id="m">00</b><span></span></div>
+        <div><b id="s">00</b><span></span></div>
+      </div>
+    </section>
+
+    <!-- Venue -->
+    <section class="venue">
+      <h2 class="title" data-t="venueTitle"></h2>
+      <p class="v-day" data-t="dateLong"></p>
+      <div id="events"></div>
+      <div class="map"><iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <a class="btn" id="directions" target="_blank" rel="noopener" data-t="directions"></a>
+    </section>
+
+    <!-- Program: host + timeline -->
+    <section class="program" id="program">
+      <h2 class="title" data-t="programTitle"></h2>
+      <p class="host-label" data-t="hostLabel"></p>
+      <p class="host" data-t="host"></p>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+  </div>
+
+  <!-- Closing: back out into the scene -->
+  <section class="closing">
+    <div class="wreath closing-wreath">
+      <img src="assets/wreath.webp" alt="" loading="lazy">
+      <div class="wreath-text">
+        <p class="thanks" data-t="thanks"></p>
+      </div>
+    </div>
+    <div class="closing-note">
+      <p data-t="closing"></p>
+      <p class="regards" data-t="regards"></p>
+      <p class="sig"><span data-t="groom"></span> &amp; <span data-t="bride"></span></p>
+    </div>
+    <img class="closing-fg" src="assets/foreground-flowers.webp" alt="" loading="lazy">
+  </section>
+  <footer><span data-t="initials"></span> · <span data-t="dateDots"></span></footer>
+</main>
+
+<button class="music" id="music" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm11-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z"/></svg>
+</button>
+<audio id="audio" loop preload="none"></audio>
+
+<script src="script.js?v=1"></script>
+</body>
+</html>
