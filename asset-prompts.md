@@ -111,4 +111,4 @@ Falling petals. One sheet, sliced into six.
 Not needed as images:
 - **White doves**: drawn in code (SVG with flapping wings), so they stay sharp at any size.
 - **Link preview** (`og.jpg`): made from the finished assets once they arrive.
-- **Music**: done, cut to start at 1:40.
+- **Music**: done, `music-2.mp3` (Golden Brown X Love Story, slowed), plays from the start.
