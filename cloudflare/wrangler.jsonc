@@ -1,0 +1,9 @@
+// Static invitation at huselabs.az/senan-nuray/. Deploy: sh cloudflare/deploy.sh
+// ponytail: assets only, no Worker script; add one (as in veli-aynur-baku) if RSVP is ever needed
+{
+  "name": "senan-nuray",
+  "compatibility_date": "2026-12-03",
+  "assets": { "directory": "./site", "html_handling": "auto-trailing-slash" },
+  "routes": [{ "pattern": "huselabs.az/senan-nuray*", "zone_name": "huselabs.az" }],
+  "workers_dev": false
+}
