@@ -68,11 +68,11 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
 /* =================== The scene (fixed) =================== */
 .scene {
   position: fixed; top: 0; bottom: 0; left: 50%; width: var(--col); translate: -50% 0;
-  z-index: var(--z-scene); overflow: hidden; background: #f1ebf6;   /* = the scene's sky */
+  z-index: var(--z-scene); overflow: hidden; background: #ede6ef;   /* = the scene's sky */
 }
-/* full width, pinned to the bottom: on tall phones the sky color fills above it, keeping the pavilion below the names */
+/* full width, pinned near the bottom (floor slightly cropped): on tall phones the sky color fills above it, keeping the flower columns below the names */
 .scene-bg {
-  position: absolute; bottom: 0; width: 100%; height: auto; transform: scale(1.14); transform-origin: 50% 62%;
+  position: absolute; bottom: -6svh; width: 100%; height: auto; transform: scale(1.14); transform-origin: 50% 62%;
   -webkit-mask-image: linear-gradient(transparent, #000 10%); mask-image: linear-gradient(transparent, #000 10%);
 }
 .revealing .scene-bg { transform: scale(1); transition: transform 3.4s var(--ease-out) 1.2s; }
@@ -90,7 +90,7 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
 .gate.open { background-color: transparent; }
 .curtain {
   position: absolute; top: 0; height: 100%; width: 57%;
-  object-fit: cover; object-position: 100% 50%;
+  object-fit: cover; object-position: 0 50%;   /* the fabric is on the image's left; its right side is the tied-back opening */
   filter: drop-shadow(0 0 18px rgb(0 0 0 / .45));
   transition: translate 2s var(--ease-io) .25s, scale 2s var(--ease-io) .25s;
 }
@@ -98,7 +98,7 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
 .curtain-r { right: 0; transform: scaleX(-1); }   /* mirrored copy (flipped around its own center) */
 /* peony clusters in two corners, as in the cover mockup */
 .corner {
-  position: absolute; width: min(62vw, 46svh, 380px); max-width: none; pointer-events: none;
+  position: absolute; width: min(76vw, 52svh, 440px);   /* these bouquets leave more empty canvas around them */ max-width: none; pointer-events: none;
   filter: drop-shadow(0 10px 14px rgb(0 0 0 / .35));
   transition: translate 1.8s var(--ease-io) .2s, opacity 1.2s ease .6s;
 }
@@ -141,6 +141,9 @@ section { position: relative; padding: 88px 26px; text-align: center; }
 .hero { height: 100svh; min-height: 620px; padding: 0; z-index: 2; }
 .hero-swag { position: absolute; top: -3%; left: 50%; width: 122%; max-width: none; translate: -50% 0; }
 .hero-text { position: relative; padding-top: clamp(104px, 17svh, 170px); }
+/* soft white halo: on short phones the flower columns rise behind the names */
+.hero-text::before { content: ''; position: absolute; inset: 22% -4% -10%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, oklch(0.99 0.004 310 / .8), oklch(0.99 0.004 310 / .4) 60%, transparent); }
 body:not(.revealed) .hero-text { visibility: hidden; }   /* written in after the opening, not glimpsed through the curtains */
 .kicker { font-size: .88rem; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--rose); padding-left: .34em; }
 .names { display: flex; flex-direction: column; font: 400 clamp(3.3rem, min(19vw, 9.6svh), 5.2rem)/1 var(--script); color: var(--plum-700); margin-top: 6px; }
